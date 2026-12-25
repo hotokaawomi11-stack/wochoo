@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Wochoo 💗</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#ffe6f0,#e6f0ff);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px;text-align:center}
+.card{background:white;padding:40px 30px;border-radius:25px;box-shadow:0 20px 40px rgba(0,0,0,.1);max-width:450px;width:100%;position:relative;z-index:2}
+h1{font-size:32px;color:#333;margin-bottom:10px}h1 span{color:#ff4d88}
+h2{color:#ff4d88;margin-bottom:15px}
+p{color:#666;line-height:1.6;margin-bottom:25px}
+button{background:#ff4d88;color:white;border:none;padding:14px 28px;font-size:16px;border-radius:50px;cursor:pointer}
+.slide{display:none}.slide.active{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.dots{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.dot{width:52px;height:52px;border:2px solid #ffd1e3;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#ff4d88;background:#fff5f9}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:280px;margin:0 auto}
+.key{background:#fff5f9;color:#333;border:1px solid #ffd1e3;padding:16px;font-size:18px;border-radius:14px}
+.key:active{background:#ff4d88;color:white}
+#error{color:#ff2e75;height:20px;margin-top:15px;font-size:14px}
+.options{display:flex;gap:15px;justify-content:center;align-items:center;margin-top:20px}
+.yesBtn{background:#eee;color:#888;padding:10px 20px;font-size:14px}
+.noBtn{background:linear-gradient(45deg,#ff2e75,#ff8fab);padding:20px 45px;font-size:22px;font-weight:bold;box-shadow:0 0 25px #ff8fab;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.catImg{width:240px;height:240px;object-fit:cover;border-radius:20px;margin:15px 0;border:4px solid #ffd1e3}
+.heart{position:fixed;bottom:-30px;font-size:28px;animation:float 4s linear forwards;z-index:1;pointer-events:none}
+@keyframes float{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-110vh);opacity:0}}
+.boxes{display:flex;justify-content:center;gap:60px;font-size:70px;margin:30px 0;cursor:pointer;transition:all 1s ease}
+.boxes.merged{gap:0;transform:scale(1.2)}
+.mergePics{display:none;justify-content:center;gap:15px;margin:20px 0}
+.mergePics img{width:140px;height:140px;object-fit:cover;border-radius:20px;border:4px solid #ffd1e3}
+@media(max-width:480px){.card{padding:30px 20px}h1{font-size:26px}.catImg{width:200px;height:200px}}
+</style>
+</head>
+<body>
+
+<div class="card slide active" id="slide0">
+  <h1>Enter the last four digit number of my phone's password <span>💗</span></h1>
+  <img src="wochoo.jpg" style="width:140px;height:140px;object-fit:cover;border-radius:50%;margin:10px 0;border:4px solid #ffd1e3">
+  <div class="dots"><div class="dot" id="d0">♡</div><div class="dot" id="d1">♡</div><div class="dot" id="d2">♡</div><div class="dot" id="d3">♡</div></div>
+  <div class="keypad">
+    <button class="key" onclick="press('1')">1</button><button class="key" onclick="press('2')">2</button><button class="key" onclick="press('3')">3</button>
+    <button class="key" onclick="press('4')">4</button><button class="key" onclick="press('5')">5</button><button class="key" onclick="press('6')">6</button>
+    <button class="key" onclick="press('7')">7</button><button class="key" onclick="press('8')">8</button><button class="key" onclick="press('9')">9</button>
+    <button class="key" onclick="backspace()">⌫</button><button class="key" onclick="press('0')">0</button><button class="key" onclick="checkCode()">♥️</button>
+  </div>
+  <p id="error"></p>
+</div>
+
+<div class="card slide" id="slide1">
+  <h1><span>Wochoo</span> 💌</h1>
+  <p>Ik you're upset so I made something for you<br>Please click the button below.</p>
+  <button onclick="goTo(2)">Next</button>
+</div>
+
+<div class="card slide" id="slide2">
+  <h2>I'm really sorry</h2>
+  <p>I know I hurt you and I don't want to make excuses.<br><br>You mean a lot to me, and I hate seeing you upset because of me. I will do better, I promise.</p>
+  <button onclick="goTo(3)">Next</button>
+</div>
+
+<div class="card slide" id="slide3">
+  <h2>Am I forgiven?</h2>
+  <p>I dare you to choose No.<br><b>Don't you dare.</b> 👀</p>
+  <div class="options">
+    <button class="yesBtn" onclick="chooseYes()">Yes</button>
+    <button class="noBtn" onclick="goTo(4)">No ✨</button>
+  </div>
+</div>
+
+<div class="card slide" id="slide4">
+  <h2>Excuse me?? 😾</h2>
+  <img class="catImg" src="cat.jpg" alt="Angry cat">
+  <p><b>Choose Yes.</b> Right now. 🥺</p>
+  <button onclick="goTo(3)">Okay fine, go back</button>
+</div>
+
+<div class="card slide" id="slide5">
+  <h1>Hehehe <span>💖</span></h1>
+  <p>I knew it, you'll forgive me.<br><br><b style="color:#ff4d88;font-size:20px">I love you sooo much</b></p>
+  <button onclick="goTo(6)">Next 💌</button>
+</div>
+
+<div class="card slide" id="slide6">
+  <h2>Tap the boxes 🎁</h2>
+  <div class="boxes" id="boxes" onclick="mergeBoxes()">
+    <div>🎁</div><div>🎁</div>
+  </div>
+  <div class="mergePics" id="mergePics">
+    <img src="pic1.jpg"><img src="pic2.jpg">
+  </div>
+  <p id="foreverText" style="display:none"><b style="color:#ff4d88;font-size:24px">Forever Together 💗</b></p>
+</div>
+
+<script>
+const SECRET_CODE="0409";let entered="";let heartInterval=null;
+function press(n){if(entered.length<4){entered+=n;updateDots();}}
+function backspace(){entered=entered.slice(0,-1);updateDots();}
+function updateDots(){for(let i=0;i<4;i++)document.getElementById('d'+i).innerText=entered[i]?'♥️':'♡';}
+function checkCode(){if(entered===SECRET_CODE){goTo(1);createHearts(15);}else{document.getElementById('error').innerText="Wrong code, try again 🥺";entered="";updateDots();}}
+function goTo(num){document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));document.getElementById('slide'+num).classList.add('active');}
+function chooseYes(){goTo(5);createHearts(80);if(!heartInterval){heartInterval=setInterval(()=>createHearts(10),1500);}}
+function mergeBoxes(){document.getElementById('boxes').classList.add('merged');setTimeout(()=>{document.getElementById('boxes').style.display='none';document.getElementById('mergePics').style.display='flex';document.getElementById('foreverText').style.display='block';createHearts(60);},1000);}
+function createHearts(c){for(let i=0;i<c;i++){let h=document.createElement('div');h.className='heart';h.innerText=['❤️','💖','💕','💗','✨'][Math.floor(Math.random()*5)];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(Math.random()*2+3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),5000);}}
+</script>
+</body>
+</html>
